@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="../src/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="./bulma.min.css">
+  <style>
+    body { width: 380px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="pb-4">
+  <nav class="flex flex-row bg-black text-white p-2 items-center">
+    <img src="../images/logo-512.png" alt="iconIMG" class="w-10 h-10">
+    <div class="ml-4 text-2xl">Quick Capture</div>
+    <div class="relative flex w-11 h-5 self-center ml-auto">
+      <input id="switch-component" type="checkbox"
+        class="peer appearance-none w-11 h-5 bg-slate-100 rounded-full checked:bg-green-300 cursor-pointer" />
+      <label for="switch-component"
+        class="absolute top-0 left-0 w-5 h-5 bg-white rounded-full border shadow-sm transition-transform peer-checked:translate-x-6 cursor-pointer">
+      </label>
+    </div>
+  </nav>
+
+  <div class="flex flex-row justify-center gap-4 mt-3">
+    <button class="button is-info" id="new_shortcut_btn">New Shortcut</button>
+    <button class="button is-success is-outlined" id="my_shortcut_btn">My Shortcuts</button>
+  </div>
+
+  <div id="new_shortcut_view" class="p-4">
+    <div class="text-xl font-bold mb-3">Content Type</div>
+    <div class="flex justify-center gap-3">
+      <button class="button is-link pl-5 pr-5" id="text_btn">Text</button>
+      <button class="button is-danger is-outlined pl-5 pr-5" id="link_btn">Link</button>
+    </div>
+    <div class="flex flex-col gap-4 justify-items-center mt-4">
+      <input id="title_input" class="input is-info" type="text" placeholder="Title" />
+      <textarea id="text_input" class="textarea is-info" placeholder="Content (link or text)"></textarea>
+    </div>
+    <div class="flex justify-center items-center gap-3 mt-4">
+      <input class="input is-link" type="text" id="shortcut_input" placeholder="Press keys now..." readonly>
+      <button class="button is-info is-rounded" id="record_btn">Record</button>
+    </div>
+    <div class="flex justify-center mt-4">
+      <button class="button is-success" id="save_btn">Save Shortcut</button>
+    </div>
+  </div>
+
+  <div id="my_shortcut_view" class="p-4 hidden">
+    <h2 class="text-xl mb-3 font-bold">My Shortcuts</h2>
+    <div id="list" class="flex flex-col gap-2 max-h-64 overflow-y-auto">
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
